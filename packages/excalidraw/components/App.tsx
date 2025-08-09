@@ -127,6 +127,7 @@ import {
   newImageElement,
   newLinearElement,
   newTextElement,
+  newTableElement,
   refreshTextDimensions,
   deepCopyElement,
   duplicateElements,
@@ -7872,7 +7873,7 @@ class App extends React.Component<AppProps, AppState> {
   }
 
   private createGenericElementOnPointerDown = (
-    elementType: ExcalidrawGenericElement["type"] | "embeddable",
+    elementType: ExcalidrawGenericElement["type"] | "embeddable" | "table",
     pointerDownState: PointerDownState,
   ): void => {
     const [gridX, gridY] = getGridPoint(
@@ -7888,6 +7889,8 @@ class App extends React.Component<AppProps, AppState> {
       y: gridY,
     });
 
+    const isTable = elementType === "table";
+
     const baseElementAttributes = {
       x: gridX,
       y: gridY,
@@ -7898,13 +7901,23 @@ class App extends React.Component<AppProps, AppState> {
       strokeStyle: this.state.currentItemStrokeStyle,
       roughness: this.state.currentItemRoughness,
       opacity: this.state.currentItemOpacity,
-      roundness: this.getCurrentItemRoundness(elementType),
+      roundness: isTable
+        ? null
+        : this.getCurrentItemRoundness(
+            elementType as ExcalidrawGenericElement["type"],
+          ),
       locked: false,
       frameId: topLayerFrame ? topLayerFrame.id : null,
     } as const;
 
     let element;
-    if (elementType === "embeddable") {
+    if (elementType === "table") {
+      element = newTableElement({
+        ...baseElementAttributes,
+        width: 0,
+        height: 0,
+      } as any);
+    } else if (elementType === "embeddable") {
       element = newEmbeddableElement({
         type: "embeddable",
         ...baseElementAttributes,

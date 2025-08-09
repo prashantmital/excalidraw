@@ -417,6 +417,49 @@ const drawElementOnCanvas = (
       rc.draw(ShapeCache.get(element)!);
       break;
     }
+    case "table": {
+      context.save();
+      context.lineJoin = "round";
+      context.lineCap = "round";
+      context.fillStyle = element.backgroundColor;
+      context.strokeStyle = element.strokeColor;
+      context.lineWidth = element.strokeWidth;
+      context.beginPath();
+      if ((context as any).roundRect && element.roundness) {
+        (context as any).roundRect(
+          0,
+          0,
+          element.width,
+          element.height,
+          getCornerRadius(Math.min(element.width, element.height), element),
+        );
+      } else {
+        context.rect(0, 0, element.width, element.height);
+      }
+      if (element.backgroundColor && element.backgroundColor !== "transparent") {
+        context.fill();
+      }
+      context.stroke();
+      const rows = (element as any).rows ?? 3;
+      const cols = (element as any).cols ?? 3;
+      const cellW = element.width / cols;
+      const cellH = element.height / rows;
+      context.beginPath();
+      for (let i = 1; i < cols; i++) {
+        const x = i * cellW;
+        context.moveTo(x, 0);
+        context.lineTo(x, element.height);
+      }
+      for (let j = 1; j < rows; j++) {
+        const y = j * cellH;
+        context.moveTo(0, y);
+        context.lineTo(element.width, y);
+      }
+      context.stroke();
+      context.restore();
+      break;
+    }
+
     case "arrow":
     case "line": {
       context.lineJoin = "round";
@@ -820,6 +863,7 @@ export const renderElement = (
       break;
     }
     case "rectangle":
+    case "table":
     case "diamond":
     case "ellipse":
     case "line":

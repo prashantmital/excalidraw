@@ -200,6 +200,7 @@ const renderBindingHighlightForBindableElement = (
 
   switch (element.type) {
     case "rectangle":
+    case "table":
     case "text":
     case "image":
     case "iframe":

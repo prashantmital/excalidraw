@@ -211,6 +211,7 @@ export const generateRoughOptions = (
 
   switch (element.type) {
     case "rectangle":
+    case "table":
     case "iframe":
     case "embeddable":
     case "diamond":
@@ -617,6 +618,7 @@ const generateElementShape = (
 ): Drawable | Drawable[] | null => {
   switch (element.type) {
     case "rectangle":
+    case "table":
     case "iframe":
     case "embeddable": {
       let shape: ElementShapes[typeof element.type];
@@ -914,6 +916,7 @@ export const getElementShape = <Point extends GlobalPoint | LocalPoint>(
 ): GeometricShape<Point> => {
   switch (element.type) {
     case "rectangle":
+    case "table":
     case "diamond":
     case "frame":
     case "magicframe":

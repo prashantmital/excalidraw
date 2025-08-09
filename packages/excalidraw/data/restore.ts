@@ -104,6 +104,7 @@ export const AllowedExcalidrawActiveTools: Record<
   hand: true,
   laser: false,
   magicframe: false,
+  table: true,
 };
 
 export type RestoredDataState = {
@@ -396,6 +397,7 @@ const restoreElement = (
     // generic elements
     case "ellipse":
     case "rectangle":
+    case "table":
     case "diamond":
     case "iframe":
     case "embeddable":

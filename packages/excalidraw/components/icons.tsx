@@ -393,6 +393,7 @@ export const TextIcon = createIcon(
     <line x1="10.2" y1="6.3" x2="16" y2="20" />
     <polyline points="5 20 11 4 13 4 20 20"></polyline>
   </g>,
+
   tablerIconProps,
 );
 
@@ -403,9 +404,21 @@ export const ImageIcon = createIcon(
     <path d="M4.91 2.625h10.18a2.284 2.284 0 0 1 2.285 2.284v10.182a2.284 2.284 0 0 1-2.284 2.284H4.909a2.284 2.284 0 0 1-2.284-2.284V4.909a2.284 2.284 0 0 1 2.284-2.284Z" />
     <path d="m3.333 12.5 3.334-3.333c.773-.745 1.726-.745 2.5 0l4.166 4.166" />
     <path d="m11.667 11.667.833-.834c.774-.744 1.726-.744 2.5 0l1.667 1.667" />
+
   </g>,
   modifiedTablerIconProps,
 );
+export const TableIcon = createIcon(
+  <g strokeWidth="1.25">
+    <rect x={3} y={3} width={18} height={18} rx={1} />
+    <line x1={3} y1={9} x2={21} y2={9} />
+    <line x1={3} y1={15} x2={21} y2={15} />
+    <line x1={9} y1={3} x2={9} y2={21} />
+    <line x1={15} y1={3} x2={15} y2={21} />
+  </g>,
+  tablerIconProps,
+);
+
 
 // tabler-icons: eraser
 export const EraserIcon = createIcon(

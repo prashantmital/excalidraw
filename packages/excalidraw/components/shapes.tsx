@@ -11,6 +11,7 @@ import {
   TextIcon,
   ImageIcon,
   EraserIcon,
+  TableIcon,
 } from "./icons";
 
 export const SHAPES = [
@@ -76,6 +77,13 @@ export const SHAPES = [
     key: null,
     numericKey: KEYS["9"],
     fillable: false,
+  },
+  {
+    icon: TableIcon,
+    value: "table",
+    key: null,
+    numericKey: null,
+    fillable: true,
   },
   {
     icon: EraserIcon,

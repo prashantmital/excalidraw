@@ -48,6 +48,7 @@ import type {
   ExcalidrawArrowElement,
   ExcalidrawElbowArrowElement,
   ExcalidrawLineElement,
+  ExcalidrawTableElement,
 } from "./types";
 
 export type ElementConstructorOpts = MarkOptional<
@@ -546,4 +547,22 @@ export const newImageElement = (
     scale: opts.scale ?? [1, 1],
     crop: opts.crop ?? null,
   };
+};
+
+export const newTableElement = (
+  opts: ElementConstructorOpts & { rows?: number; cols?: number },
+): NonDeleted<ExcalidrawTableElement> => {
+  return newElementWith(
+    {
+      ..._newElementBase<any>("table", {
+        ...opts,
+        width: opts.width ?? 300,
+        height: opts.height ?? 200,
+      }),
+      type: "table",
+      rows: opts.rows ?? 3,
+      cols: opts.cols ?? 3,
+    },
+    {},
+  );
 };
