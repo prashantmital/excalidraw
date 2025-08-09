@@ -32,6 +32,7 @@ import type {
   FixedPointBinding,
   ExcalidrawFlowchartNodeElement,
   ExcalidrawLinearElementSubType,
+  ExcalidrawTableElement,
 } from "./types";
 
 export const isInitializedImageElement = (
@@ -56,6 +57,12 @@ export const isIframeElement = (
   element: ExcalidrawElement | null,
 ): element is ExcalidrawIframeElement => {
   return !!element && element.type === "iframe";
+};
+
+export const isTableElement = (
+  element?: ExcalidrawElement | null,
+): element is ExcalidrawTableElement => {
+  return element?.type === "table";
 };
 
 export const isIframeLikeElement = (
@@ -192,6 +199,7 @@ export const isBindableElement = (
       element.type === "embeddable" ||
       element.type === "frame" ||
       element.type === "magicframe" ||
+      element.type === "table" ||
       (element.type === "text" && !element.containerId))
   );
 };
@@ -264,7 +272,8 @@ export const isExcalidrawElement = (
     case "frame":
     case "magicframe":
     case "image":
-    case "selection": {
+    case "selection":
+    case "table": {
       return true;
     }
     default: {

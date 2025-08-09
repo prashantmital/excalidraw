@@ -214,7 +214,8 @@ export const generateRoughOptions = (
     case "iframe":
     case "embeddable":
     case "diamond":
-    case "ellipse": {
+    case "ellipse":
+    case "table": {
       options.fillStyle = element.fillStyle;
       options.fill = isTransparent(element.backgroundColor)
         ? undefined
@@ -829,6 +830,10 @@ const generateElementShape = (
       // `element.canvas` on rerenders
       return shape;
     }
+    case "table": {
+      const shape = generator.rectangle(0, 0, element.width, element.height, generateRoughOptions(element));
+      return shape;
+    }
     default: {
       assertNever(
         element,
@@ -957,6 +962,8 @@ export const getElementShape = <Point extends GlobalPoint | LocalPoint>(
         shouldTestInside(element),
       );
     }
+    case "table":
+      return getPolygonShape(element as any);
   }
 };
 

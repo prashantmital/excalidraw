@@ -127,6 +127,7 @@ import {
   newImageElement,
   newLinearElement,
   newTextElement,
+  newTableElement,
   refreshTextDimensions,
   deepCopyElement,
   duplicateElements,
@@ -6531,17 +6532,25 @@ class App extends React.Component<AppProps, AppState> {
       return;
     }
 
+    console.log('=== handleCanvasPointerDown START ===');
+    console.log('Active tool:', this.state.activeTool.type);
+    console.log('Event button:', event.button);
+    console.log('Pointer type:', event.pointerType);
+    console.log('Pen mode:', this.state.penMode);
+    
     // only handle left mouse button or touch
     if (
       event.button !== POINTER_BUTTON.MAIN &&
       event.button !== POINTER_BUTTON.TOUCH &&
       event.button !== POINTER_BUTTON.ERASER
     ) {
+      console.log('BLOCKED: Invalid button type');
       return;
     }
 
     // don't select while panning
     if (gesture.pointers.size > 1) {
+      console.log('BLOCKED: Multiple pointers (panning)');
       return;
     }
 
@@ -6554,13 +6563,17 @@ class App extends React.Component<AppProps, AppState> {
     });
 
     if (this.handleDraggingScrollBar(event, pointerDownState)) {
+      console.log('BLOCKED: Dragging scroll bar');
       return;
     }
 
     this.clearSelectionIfNotUsingSelection();
     this.updateBindingEnabledOnPointerMove(event);
 
-    if (this.handleSelectionOnPointerDown(event, pointerDownState)) {
+    const selectionHandled = this.handleSelectionOnPointerDown(event, pointerDownState);
+    console.log('Selection handled:', selectionHandled);
+    if (selectionHandled) {
+      console.log('BLOCKED: Selection handled');
       return;
     }
 
@@ -6570,11 +6583,16 @@ class App extends React.Component<AppProps, AppState> {
       this.state.activeTool.type === "selection" ||
       this.state.activeTool.type === "lasso" ||
       this.state.activeTool.type === "text" ||
-      this.state.activeTool.type === "image";
+      this.state.activeTool.type === "image" ||
+      this.state.activeTool.type === "table";
 
+    console.log('Allow on pointer down:', allowOnPointerDown);
     if (!allowOnPointerDown) {
+      console.log('BLOCKED: allowOnPointerDown is false');
       return;
     }
+    
+    console.log('PASSED: allowOnPointerDown check');
 
     if (this.state.activeTool.type === "lasso") {
       this.lassoTrail.startPath(
@@ -6619,6 +6637,7 @@ class App extends React.Component<AppProps, AppState> {
       this.state.activeTool.type !== "hand" &&
       this.state.activeTool.type !== "image"
     ) {
+      console.log('Calling createGenericElementOnPointerDown for tool:', this.state.activeTool.type);
       this.createGenericElementOnPointerDown(
         this.state.activeTool.type,
         pointerDownState,
@@ -7860,7 +7879,8 @@ class App extends React.Component<AppProps, AppState> {
       | "diamond"
       | "ellipse"
       | "iframe"
-      | "embeddable",
+      | "embeddable"
+      | "table",
   ) {
     return this.state.currentItemRoundness === "round"
       ? {
@@ -7872,9 +7892,10 @@ class App extends React.Component<AppProps, AppState> {
   }
 
   private createGenericElementOnPointerDown = (
-    elementType: ExcalidrawGenericElement["type"] | "embeddable",
+    elementType: ExcalidrawGenericElement["type"] | "embeddable" | "table",
     pointerDownState: PointerDownState,
   ): void => {
+    console.log('createGenericElementOnPointerDown called with elementType:', elementType);
     const [gridX, gridY] = getGridPoint(
       pointerDownState.origin.x,
       pointerDownState.origin.y,
@@ -7909,6 +7930,16 @@ class App extends React.Component<AppProps, AppState> {
         type: "embeddable",
         ...baseElementAttributes,
       });
+    } else if (elementType === "table") {
+      console.log('Creating table element with attributes:', baseElementAttributes);
+      element = newTableElement({
+        rows: 3,
+        cols: 3,
+        width: 200,
+        height: 150,
+        ...baseElementAttributes,
+      });
+      console.log('Created table element:', element);
     } else {
       element = newElement({
         type: elementType,
@@ -7921,11 +7952,13 @@ class App extends React.Component<AppProps, AppState> {
         selectionElement: element,
       });
     } else {
+      console.log('Inserting element into scene:', element.type, element.id);
       this.scene.insertElement(element);
       this.setState({
         multiElement: null,
         newElement: element,
       });
+      console.log('Element inserted, scene now has elements');
     }
   };
 

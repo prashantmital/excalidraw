@@ -48,6 +48,7 @@ import type {
   ExcalidrawArrowElement,
   ExcalidrawElbowArrowElement,
   ExcalidrawLineElement,
+  ExcalidrawTableElement,
 } from "./types";
 
 export type ElementConstructorOpts = MarkOptional<
@@ -177,6 +178,24 @@ export const newIframeElement = (
 ): NonDeleted<ExcalidrawIframeElement> => {
   return {
     ..._newElementBase<ExcalidrawIframeElement>("iframe", opts),
+  };
+};
+
+export const newTableElement = (
+  opts: {
+    rows?: number;
+    cols?: number;
+  } & ElementConstructorOpts,
+): NonDeleted<ExcalidrawTableElement> => {
+  const rows = opts.rows || 3;
+  const cols = opts.cols || 3;
+  const cellTexts = Array(rows).fill(null).map(() => Array(cols).fill(""));
+  
+  return {
+    ..._newElementBase<ExcalidrawTableElement>("table", opts),
+    rows,
+    cols,
+    cellTexts,
   };
 };
 

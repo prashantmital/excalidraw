@@ -417,6 +417,50 @@ const drawElementOnCanvas = (
       rc.draw(ShapeCache.get(element)!);
       break;
     }
+    case "table": {
+      context.lineJoin = "round";
+      context.lineCap = "round";
+      
+      context.strokeStyle = element.strokeColor;
+      context.lineWidth = element.strokeWidth;
+      context.strokeRect(0, 0, element.width, element.height);
+      
+      const cellWidth = element.width / element.cols;
+      const cellHeight = element.height / element.rows;
+      
+      for (let i = 1; i < element.cols; i++) {
+        const x = i * cellWidth;
+        context.beginPath();
+        context.moveTo(x, 0);
+        context.lineTo(x, element.height);
+        context.stroke();
+      }
+      
+      for (let i = 1; i < element.rows; i++) {
+        const y = i * cellHeight;
+        context.beginPath();
+        context.moveTo(0, y);
+        context.lineTo(element.width, y);
+        context.stroke();
+      }
+      
+      context.fillStyle = element.strokeColor;
+      context.font = "14px Arial";
+      context.textAlign = "center";
+      context.textBaseline = "middle";
+      
+      for (let row = 0; row < element.rows; row++) {
+        for (let col = 0; col < element.cols; col++) {
+          const text = element.cellTexts[row][col];
+          if (text) {
+            const x = (col + 0.5) * cellWidth;
+            const y = (row + 0.5) * cellHeight;
+            context.fillText(text, x, y);
+          }
+        }
+      }
+      break;
+    }
     case "arrow":
     case "line": {
       context.lineJoin = "round";
@@ -827,7 +871,8 @@ export const renderElement = (
     case "image":
     case "text":
     case "iframe":
-    case "embeddable": {
+    case "embeddable":
+    case "table": {
       // TODO investigate if we can do this in situ. Right now we need to call
       // beforehand because math helpers (such as getElementAbsoluteCoords)
       // rely on existing shapes
